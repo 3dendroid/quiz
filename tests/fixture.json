@@ -1,0 +1,9 @@
+[
+  {
+    "title": "Тестовый раунд",
+    "questions": [
+      { "text": "Первый?", "options": ["Да", "Нет", "Может", "Никогда"], "correct": 0 },
+      { "text": "Второй?", "options": ["A", "B", "C", "D"], "correct": 3, "audio": "missing.mp3" }
+    ]
+  }
+]
