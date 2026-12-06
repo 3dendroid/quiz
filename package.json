@@ -1,0 +1,19 @@
+{
+  "name": "birthday-quiz",
+  "version": "1.0.0",
+  "description": "Квиз на день рождения: экран ведущего на проекторе и ответы с телефонов",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.3.0",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.4"
+  }
+}
