@@ -1,0 +1,60 @@
+/* ===== Общее ===== */
+:root {
+  --bg1: #2d1b69;
+  --bg2: #8e2de2;
+  --text: #fff;
+  --muted: rgba(255, 255, 255, .7);
+  --c0: #e21b3c; /* ▲ красный */
+  --c1: #1368ce; /* ◆ синий */
+  --c2: #d89e00; /* ● жёлтый */
+  --c3: #26890c; /* ■ зелёный */
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+html { background: linear-gradient(160deg, var(--bg1), var(--bg2)); background-color: var(--bg1); }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+}
+h1, h2 { margin: .3em 0; }
+.muted { color: var(--muted); }
+.center { text-align: center; }
+.good { color: #8ef58e; }
+.bad { color: #ff9b9b; }
+button { font: inherit; cursor: pointer; border: 0; color: inherit; }
+.avatar { display: block; width: 100%; height: 100%; }
+
+/* Цвета вариантов ответа */
+.opt { display: block; width: 100%; padding: 14px 16px; border-radius: 14px; font-weight: 700; text-align: left; }
+.opt-0 { background: var(--c0); }
+.opt-1 { background: var(--c1); }
+.opt-2 { background: var(--c2); }
+.opt-3 { background: var(--c3); }
+.opt.dim { opacity: .35; }
+
+/* ===== Телефон ===== */
+body.player { padding: 16px; max-width: 520px; margin: 0 auto; }
+.player .screen { display: none; }
+.player .screen.active { display: block; }
+.player input {
+  width: 100%; font-size: 22px; padding: 14px; border-radius: 12px; border: 0; margin: 12px 0;
+}
+.player button.big, .player button.secondary {
+  display: block; width: 100%; min-height: 56px; margin: 10px 0; border-radius: 14px; font-size: 20px; font-weight: 700;
+}
+.player button.big { background: #fff; color: var(--bg1); }
+.player button.secondary { background: rgba(255, 255, 255, .18); }
+.avatar-big { width: 160px; height: 160px; margin: 8px auto; }
+.avatar-small { width: 48px; height: 48px; flex: none; }
+
+.part { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0;
+  background: rgba(255, 255, 255, .1); border-radius: 12px; padding: 4px; text-align: center; }
+.part button { width: 52px; height: 48px; border-radius: 10px; background: rgba(255, 255, 255, .2); font-size: 20px; }
+
+.me { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.q-text { font-size: 22px; }
+.options { display: grid; gap: 10px; }
+.player .options .opt { min-height: 72px; font-size: 20px; }
+.timer { height: 8px; background: rgba(255, 255, 255, .2); border-radius: 4px; overflow: hidden; }
+#timer-bar { height: 100%; background: #fff; width: 100%; }
+.gain { font-size: 32px; font-weight: 800; margin: 0; }

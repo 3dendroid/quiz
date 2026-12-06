@@ -42,10 +42,18 @@ function start({ port = Number(process.env.PORT) || 3000, questionsPath } = {}) 
   const io = new Server(server);
   let timer = null;
 
+  // remainingMs — сколько осталось на ответ; часы телефонов могут отличаться от ноутбука.
+  const withTime = (v) => ({
+    ...v,
+    timeMs: game.timeMs(),
+    remainingMs: v.deadline ? Math.max(v.deadline - Date.now(), 0) : null,
+  });
+  const hostState = () => withTime({ ...game.view(), joinUrl });
+
   function broadcast() {
-    io.to('host').emit('state', { ...game.view(), joinUrl });
+    io.to('host').emit('state', hostState());
     for (const socket of io.of('/').sockets.values()) {
-      if (socket.data.playerId) socket.emit('state', game.playerView(socket.data.playerId));
+      if (socket.data.playerId) socket.emit('state', withTime(game.playerView(socket.data.playerId)));
     }
   }
 
@@ -59,7 +67,7 @@ function start({ port = Number(process.env.PORT) || 3000, questionsPath } = {}) 
   io.on('connection', (socket) => {
     socket.on('host:hello', () => {
       socket.join('host');
-      socket.emit('state', { ...game.view(), joinUrl });
+      socket.emit('state', hostState());
     });
 
     socket.on('host:next', () => {

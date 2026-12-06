@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Квиз</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="player">
+  <!-- 1. Имя -->
+  <section id="screen-name" class="screen">
+    <h1>🎉 Квиз</h1>
+    <p>Как тебя зовут?</p>
+    <input id="name-input" maxlength="20" placeholder="Имя" autocomplete="off">
+    <button id="name-ok" class="big">Дальше</button>
+  </section>
+
+  <!-- 2. Редактор аватара -->
+  <section id="screen-editor" class="screen">
+    <h2>Собери аватара</h2>
+    <div id="editor-preview" class="avatar-big"></div>
+    <div id="editor-parts"></div>
+    <button id="editor-random" class="secondary">🎲 Случайно</button>
+    <button id="editor-done" class="big">Готово</button>
+  </section>
+
+  <!-- 3. Игра: содержимое меняется по фазе -->
+  <section id="screen-game" class="screen">
+    <header class="me">
+      <div id="me-avatar" class="avatar-small"></div>
+      <div><b id="me-name"></b><div id="me-score" class="muted"></div></div>
+    </header>
+    <div id="game-body"></div>
+  </section>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/avatar.js"></script>
+  <script src="/player.js"></script>
+</body>
+</html>
