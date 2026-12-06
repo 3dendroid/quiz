@@ -62,3 +62,85 @@ test('host + 2 players play a question', async () => {
     await app.close();
   }
 });
+
+// ---------- Регрессии из финального ревью ----------
+async function withGame(port, fn) {
+  const app = await start({ port, questionsPath: path.join(__dirname, 'fixture.json') });
+  const browser = await chromium.launch();
+  try {
+    const url = `http://localhost:${port}`;
+    const host = await (await browser.newContext({ viewport: { width: 1920, height: 1080 } })).newPage();
+    await host.goto(url + '/host');
+    await host.waitForSelector('body[data-phase="lobby"]');
+    const join = async (name) => {
+      const page = await (await browser.newContext()).newPage();
+      await page.goto(url + '/');
+      await page.fill('#name-input', name);
+      await page.click('#name-ok');
+      await page.click('#editor-done');
+      return page;
+    };
+    await fn({ host, join, url });
+  } finally {
+    await browser.close();
+    await app.close();
+  }
+}
+
+test('double click on next does not skip the question', () => withGame(3102, async ({ host, join }) => {
+  await join('Аня');
+  await host.waitForSelector('.player-card');
+  await host.click('#next');
+  await host.waitForSelector('body[data-phase="roundIntro"]');
+  await host.dblclick('#next');
+  await host.waitForTimeout(500);
+  assert.strictEqual(await host.getAttribute('body', 'data-phase'), 'question');
+}));
+
+test('held space does not skip phases', () => withGame(3103, async ({ host, join }) => {
+  await join('Аня');
+  await host.waitForSelector('.player-card');
+  await host.click('#next');
+  await host.waitForSelector('body[data-phase="roundIntro"]');
+  // Зажатый пробел: одно нажатие и несколько событий автоповтора.
+  await host.evaluate(() => {
+    document.dispatchEvent(new KeyboardEvent('keydown', { code: 'Space', bubbles: true }));
+    for (let i = 0; i < 5; i++) document.dispatchEvent(new KeyboardEvent('keydown', { code: 'Space', repeat: true, bubbles: true }));
+  });
+  await host.waitForTimeout(500);
+  assert.strictEqual(await host.getAttribute('body', 'data-phase'), 'question');
+}));
+
+test('null payloads do not crash the server', () => withGame(3104, async ({ host, join, url }) => {
+  const anya = await join('Аня');
+  await host.waitForSelector('.player-card');
+  await anya.evaluate(() => { const s = io(); s.emit('player:join', null); s.emit('player:answer', null); s.emit('host:next', null); });
+  await anya.waitForTimeout(300);
+  const res = await fetch(url + '/qr.svg');
+  assert.strictEqual(res.status, 200);
+}));
+
+test('answer buttons survive other players answering', () => withGame(3105, async ({ host, join }) => {
+  const anya = await join('Аня');
+  const boris = await join('Борис');
+  await join('Вика');
+  await host.waitForFunction(() => document.querySelectorAll('.player-card').length === 3);
+  await host.click('#next'); await host.waitForSelector('body[data-phase="roundIntro"]');
+  await host.click('#next'); await host.waitForSelector('body[data-phase="question"]');
+  await anya.waitForSelector('.options .opt-0');
+  const btn = await anya.$('.options .opt-0');
+  await boris.waitForSelector('.options .opt-1');
+  await boris.click('.options .opt-1');
+  await host.waitForFunction(() => /Ответили: 1\//.test(document.body.textContent));
+  await anya.waitForTimeout(200);
+  assert.strictEqual(await btn.evaluate((b) => b.isConnected), true);
+}));
+
+test('guest editing avatar is taken into the game when it starts', () => withGame(3106, async ({ host, join }) => {
+  const anya = await join('Аня');
+  await host.waitForSelector('.player-card');
+  await anya.click('#edit-avatar');
+  await anya.waitForSelector('#screen-editor.active');
+  await host.click('#next');
+  await anya.waitForSelector('#screen-game.active', { timeout: 2000 });
+}));

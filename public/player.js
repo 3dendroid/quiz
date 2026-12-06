@@ -15,6 +15,7 @@
   let joined = false;
   let state = null;
   let timerFrame = null;
+  let renderedKey = null; // что сейчас нарисовано в #game-body
 
   const socket = io();
 
@@ -74,6 +75,8 @@
   socket.on('state', (s) => {
     state = s;
     if (s.remainingMs != null) state.localDeadline = Date.now() + s.remainingMs;
+    // Игра началась, пока гость правил аватар, — возвращаем его в игру.
+    if (s.phase !== 'lobby' && $('screen-editor').classList.contains('active')) show('game');
     renderGame();
   });
 
@@ -86,6 +89,15 @@
     $('me-score').textContent = `${you.score} очков · ${you.place} место`;
     cancelAnimationFrame(timerFrame);
     const body = $('game-body');
+
+    // Пока гость думает, другие отвечают и приходят новые состояния.
+    // Кнопки не пересоздаём, иначе нажатие в этот момент потеряется.
+    const key = [s.phase, s.roundIndex, s.questionIndex, you.answered].join('-');
+    if (s.phase === 'question' && key === renderedKey) {
+      tickTimer();
+      return;
+    }
+    renderedKey = key;
 
     switch (s.phase) {
       case 'lobby':

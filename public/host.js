@@ -27,11 +27,13 @@
       music.src = SILENCE;
       music.play().catch(() => {});
     }
-    socket.emit('host:next');
+    if (state) socket.emit('host:next', { step: state.step });
   }
   $('next').onclick = () => { $('next').blur(); next(); };
   document.addEventListener('keydown', (e) => {
-    if (e.code === 'Space' && e.target.tagName !== 'BUTTON') { e.preventDefault(); next(); }
+    if (e.code !== 'Space' || e.target.tagName === 'BUTTON') return;
+    e.preventDefault();
+    if (!e.repeat) next(); // зажатый пробел не листает игру
   });
 
   // ---------- Музыка ----------

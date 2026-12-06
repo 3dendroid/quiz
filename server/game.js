@@ -19,6 +19,9 @@ class Game {
     this.questionIndex = -1;
     this.answers = new Map(); // id → { option, at }
     this.startedAt = null;
+    // Номер шага: растёт при каждом переходе. Ведущий присылает шаг, который видел,
+    // и сервер игнорирует устаревшие нажатия (двойной клик, гонка с автозакрытием).
+    this.step = 0;
   }
 
   join(id, name, avatar) {
@@ -43,6 +46,7 @@ class Game {
   }
 
   next() {
+    this.step += 1;
     switch (this.phase) {
       case 'lobby':
         this.roundIndex = 0;
@@ -94,6 +98,7 @@ class Game {
 
   close() {
     if (this.phase !== 'question') return;
+    this.step += 1;
     const q = this.currentQuestion();
     const timeMs = this.timeMs();
     for (const p of this.players.values()) {
@@ -121,6 +126,7 @@ class Game {
     const round = this.rounds[this.roundIndex];
     return {
       phase: this.phase,
+      step: this.step,
       roundIndex: this.roundIndex,
       roundCount: this.rounds.length,
       questionIndex: this.questionIndex,

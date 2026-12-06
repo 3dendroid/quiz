@@ -64,33 +64,43 @@ function start({ port = Number(process.env.PORT) || 3000, questionsPath } = {}) 
     broadcast();
   }
 
+  // Обработчик событий: кривое сообщение (null, мусор) не должно ронять сервер и стирать игру.
+  const safe = (fn) => (msg) => {
+    try {
+      fn(msg && typeof msg === 'object' ? msg : {});
+    } catch (e) {
+      console.error('Ошибка при обработке события:', e);
+    }
+  };
+
   io.on('connection', (socket) => {
     socket.on('host:hello', () => {
       socket.join('host');
       socket.emit('state', hostState());
     });
 
-    socket.on('host:next', () => {
+    socket.on('host:next', safe(({ step }) => {
+      if (step !== game.step) return; // устаревшее нажатие
       clearTimeout(timer);
       timer = null;
       game.next();
       if (game.phase === 'question') timer = setTimeout(closeQuestion, game.timeMs());
       broadcast();
-    });
+    }));
 
-    socket.on('player:join', ({ id, name, avatar } = {}) => {
+    socket.on('player:join', safe(({ id, name, avatar }) => {
       if (typeof id !== 'string' || !id || id.length > 64) return;
       socket.data.playerId = id;
       game.join(id, cleanName(name), cleanAvatar(avatar));
       broadcast();
-    });
+    }));
 
-    socket.on('player:answer', ({ option } = {}) => {
+    socket.on('player:answer', safe(({ option }) => {
       const id = socket.data.playerId;
       if (!id || !game.answer(id, option)) return;
       if (game.allAnswered()) closeQuestion();
       else broadcast();
-    });
+    }));
   });
 
   return new Promise((resolve) => {

@@ -139,3 +139,20 @@ test('playerView place', () => {
   assert.strictEqual(game.playerView('b').you.place, 1);
   assert.strictEqual(game.playerView('a').you.place, 2);
 });
+
+test('step changes on every transition, including auto close', () => {
+  const { game } = makeGame();
+  game.join('a', 'A', {});
+  const s0 = game.view().step;
+  game.next();
+  const s1 = game.view().step;
+  assert.notStrictEqual(s1, s0);
+  game.next(); // question
+  const s2 = game.view().step;
+  game.answer('a', 0);
+  game.close(); // автозакрытие: все ответили
+  assert.notStrictEqual(game.view().step, s2);
+  const s3 = game.view().step;
+  game.close(); // повторное закрытие ничего не меняет
+  assert.strictEqual(game.view().step, s3);
+});
