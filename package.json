@@ -5,7 +5,8 @@
   "main": "server/index.js",
   "scripts": {
     "start": "node server/index.js",
-    "test": "node --test"
+    "test": "node --test tests/game.test.js tests/questions.test.js",
+    "test:e2e": "node --test tests/e2e.test.js"
   },
   "engines": {
     "node": ">=20"
