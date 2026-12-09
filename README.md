@@ -1,5 +1,9 @@
 # 🎂 Квиз на день рождения
 
+> **In English:** a Kahoot-style quiz for a home birthday party. The host screen runs on a laptop and projector, guests join from their phones by scanning a QR code, build an avatar and answer in real time. Three rounds (movies, guess the melody, facts about the birthday person), 10 seconds per question, points for speed, a leaderboard after every question. Works offline over home Wi-Fi.
+>
+> **Stack:** Node.js 20+, Express 5, Socket.IO, QR codes generated on the server; unit tests with the built-in `node --test` and a browser end-to-end test with Playwright. The rest of this README is in Russian.
+
 Квиз в стиле Kahoot для домашней вечеринки. Вопросы показываются на стене через проектор (ноутбук),
 гости отвечают со своих телефонов: сканируют QR-код, собирают себе аватара и играют все вместе.
 
