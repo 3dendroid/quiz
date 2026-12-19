@@ -5,7 +5,7 @@ const rounds = require('../questions.json');
 test('questions.json valid', () => {
   assert.deepStrictEqual(rounds.map((r) => r.title), ['Фильмы', 'Угадай мелодию', 'Факты про именинницу']);
   rounds.forEach((r, ri) => {
-    assert.strictEqual(r.questions.length, 10, r.title);
+    assert.strictEqual(r.questions.length, 5, r.title);
     for (const q of r.questions) {
       assert.ok(q.text, 'text');
       assert.strictEqual(q.options.length, 4, q.text);

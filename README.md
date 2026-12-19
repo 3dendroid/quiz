@@ -1,13 +1,13 @@
 # 🎂 Квиз на день рождения
 
-> **In English:** a Kahoot-style quiz for a home birthday party. The host screen runs on a laptop and projector, guests join from their phones by scanning a QR code, build an avatar and answer in real time. Three rounds (movies, guess the melody, facts about the birthday person), 10 seconds per question, points for speed, a leaderboard after every question. Works offline over home Wi-Fi.
+> **In English:** a Kahoot-style quiz for a home birthday party. The host screen runs on a laptop and projector, guests join from their phones by scanning a QR code, build an avatar and answer in real time. Three rounds of 5 questions (movies, guess the melody, facts about the birthday person), 10 seconds per question, points for speed, a leaderboard after every question. Works offline over home Wi-Fi.
 >
 > **Stack:** Node.js 20+, Express 5, Socket.IO, QR codes generated on the server; unit tests with the built-in `node --test` and a browser end-to-end test with Playwright. The rest of this README is in Russian.
 
 Квиз в стиле Kahoot для домашней вечеринки. Вопросы показываются на стене через проектор (ноутбук),
 гости отвечают со своих телефонов: сканируют QR-код, собирают себе аватара и играют все вместе.
 
-- 3 раунда по 10 вопросов, 4 варианта ответа, правильный один:
+- 3 раунда по 5 вопросов, 4 варианта ответа, правильный один:
   1. **Фильмы**
   2. **Угадай мелодию** (музыка играет с ноутбука через колонку)
   3. **Факты про именинницу**
@@ -133,7 +133,7 @@ QR-код уже ведёт на адрес ноутбука в домашней
 Что нужно заполнить:
 
 1. **Раунд «Фильмы»** уже заполнен, можно поменять.
-2. **Раунд «Угадай мелодию».** Положите 10 файлов `song01.mp3` … `song10.mp3` в `public/audio/`
+2. **Раунд «Угадай мелодию».** Положите 5 файлов `song01.mp3` … `song05.mp3` в `public/audio/`
    и замените варианты «ЗАМЕНИ: …». Обрежьте каждый трек до самого узнаваемого места:
    на ответ всего 10 секунд.
 3. **Раунд «Факты про именинницу».** Замените все «ЗАМЕНИ: …» на настоящие ответы.
@@ -145,7 +145,7 @@ QR-код уже ведёт на адрес ноутбука в домашней
 npm test
 ```
 
-Тест проверяет, что в каждом раунде 10 вопросов, у каждого 4 варианта и правильный номер от 0 до 3.
+Тест проверяет, что в каждом раунде 5 вопросов, у каждого 4 варианта и правильный номер от 0 до 3.
 
 ## Чек-лист в день праздника
 
