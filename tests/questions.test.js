@@ -15,3 +15,10 @@ test('questions.json valid', () => {
     }
   });
 });
+
+test('melody round has real options, one file per question', () => {
+  const songs = rounds[1].questions;
+  for (const q of songs) q.options.forEach((o) => assert.ok(!o.includes('ЗАМЕНИ'), o));
+  assert.deepStrictEqual(songs.map((q) => q.audio), songs.map((_, i) => `song${String(i + 1).padStart(2, '0')}.mp3`));
+  assert.strictEqual(new Set(songs.map((q) => q.options[q.correct])).size, songs.length, 'songs repeat');
+});

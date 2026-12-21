@@ -111,21 +111,21 @@
         "text": "Что это за песня?",
         "audio": "song01.mp3",
         "options": [
-          "ЗАМЕНИ: исполнитель — песня (верный)",
-          "ЗАМЕНИ: вариант 2",
-          "ЗАМЕНИ: вариант 3",
-          "ЗАМЕНИ: вариант 4"
+          "Prince — «Purple Rain»",
+          "Lionel Richie — «Hello»",
+          "Michael Jackson — «Billie Jean»",
+          "Bee Gees — «Stayin' Alive»"
         ],
-        "correct": 0
+        "correct": 2
       },
       {
         "text": "Что это за песня?",
         "audio": "song02.mp3",
         "options": [
-          "ЗАМЕНИ: исполнитель — песня (верный)",
-          "ЗАМЕНИ: вариант 2",
-          "ЗАМЕНИ: вариант 3",
-          "ЗАМЕНИ: вариант 4"
+          "ABBA — «Dancing Queen»",
+          "Boney M. — «Rasputin»",
+          "ABBA — «Mamma Mia»",
+          "Gloria Gaynor — «I Will Survive»"
         ],
         "correct": 0
       },
@@ -133,65 +133,65 @@
         "text": "Что это за песня?",
         "audio": "song03.mp3",
         "options": [
-          "ЗАМЕНИ: исполнитель — песня (верный)",
-          "ЗАМЕНИ: вариант 2",
-          "ЗАМЕНИ: вариант 3",
-          "ЗАМЕНИ: вариант 4"
+          "Кино — «Звезда по имени Солнце»",
+          "ДДТ — «Что такое осень»",
+          "Сплин — «Выхода нет»",
+          "Кино — «Группа крови»"
         ],
-        "correct": 0
+        "correct": 3
       },
       {
         "text": "Что это за песня?",
         "audio": "song04.mp3",
         "options": [
-          "ЗАМЕНИ: исполнитель — песня (верный)",
-          "ЗАМЕНИ: вариант 2",
-          "ЗАМЕНИ: вариант 3",
-          "ЗАМЕНИ: вариант 4"
+          "Rammstein — «Du hast»",
+          "Nena — «99 Luftballons»",
+          "Modern Talking — «Cheri Cheri Lady»",
+          "Falco — «Rock Me Amadeus»"
         ],
-        "correct": 0
+        "correct": 1
       },
       {
         "text": "Что это за песня?",
         "audio": "song05.mp3",
         "options": [
-          "ЗАМЕНИ: исполнитель — песня (верный)",
-          "ЗАМЕНИ: вариант 2",
-          "ЗАМЕНИ: вариант 3",
-          "ЗАМЕНИ: вариант 4"
+          "Coldplay — «Yellow»",
+          "Imagine Dragons — «Believer»",
+          "Coldplay — «Viva la Vida»",
+          "Keane — «Somewhere Only We Know»"
         ],
-        "correct": 0
+        "correct": 2
       },
       {
         "text": "Что это за песня?",
         "audio": "song06.mp3",
         "options": [
-          "ЗАМЕНИ: исполнитель — песня (верный)",
-          "ЗАМЕНИ: вариант 2",
-          "ЗАМЕНИ: вариант 3",
-          "ЗАМЕНИ: вариант 4"
+          "BLACKPINK — «How You Like That»",
+          "BTS — «Dynamite»",
+          "BTS — «Butter»",
+          "Big Bang — «Fantastic Baby»"
         ],
-        "correct": 0
+        "correct": 1
       },
       {
         "text": "Что это за песня?",
         "audio": "song07.mp3",
         "options": [
-          "ЗАМЕНИ: исполнитель — песня (верный)",
-          "ЗАМЕНИ: вариант 2",
-          "ЗАМЕНИ: вариант 3",
-          "ЗАМЕНИ: вариант 4"
+          "Queen — «We Are the Champions»",
+          "The Beatles — «Hey Jude»",
+          "Elton John — «Rocket Man»",
+          "Queen — «Bohemian Rhapsody»"
         ],
-        "correct": 0
+        "correct": 3
       },
       {
         "text": "Что это за песня?",
         "audio": "song08.mp3",
         "options": [
-          "ЗАМЕНИ: исполнитель — песня (верный)",
-          "ЗАМЕНИ: вариант 2",
-          "ЗАМЕНИ: вариант 3",
-          "ЗАМЕНИ: вариант 4"
+          "Руки Вверх! — «Крошка моя»",
+          "Руки Вверх! — «18 мне уже»",
+          "Дискотека Авария — «Новогодняя»",
+          "Hi-Fi — «Седьмой лепесток»"
         ],
         "correct": 0
       },
@@ -199,23 +199,23 @@
         "text": "Что это за песня?",
         "audio": "song09.mp3",
         "options": [
-          "ЗАМЕНИ: исполнитель — песня (верный)",
-          "ЗАМЕНИ: вариант 2",
-          "ЗАМЕНИ: вариант 3",
-          "ЗАМЕНИ: вариант 4"
+          "Ed Sheeran — «Perfect»",
+          "Dua Lipa — «Don't Start Now»",
+          "Ed Sheeran — «Shape of You»",
+          "The Weeknd — «Blinding Lights»"
         ],
-        "correct": 0
+        "correct": 2
       },
       {
         "text": "Что это за песня?",
         "audio": "song10.mp3",
         "options": [
-          "ЗАМЕНИ: исполнитель — песня (верный)",
-          "ЗАМЕНИ: вариант 2",
-          "ЗАМЕНИ: вариант 3",
-          "ЗАМЕНИ: вариант 4"
+          "Las Ketchup — «Aserejé»",
+          "PSY — «Gangnam Style»",
+          "Los del Río — «Macarena»",
+          "Crazy Frog — «Axel F»"
         ],
-        "correct": 0
+        "correct": 1
       }
     ]
   },
