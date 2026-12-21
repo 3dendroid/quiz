@@ -1,24 +1,24 @@
-# 🎂 Квиз на день рождения
+# 🎂 Birthday Quiz
 
-> **In English:** a Kahoot-style quiz for a home birthday party. The host screen runs on a laptop and projector, guests join from their phones by scanning a QR code, build an avatar and answer in real time. Three rounds of 10 questions (movies, guess the melody, facts about the birthday person), 10 seconds per question, points for speed, a leaderboard after every question. Works offline over home Wi-Fi.
->
-> **Stack:** Node.js 20+, Express 5, Socket.IO, QR codes generated on the server; unit tests with the built-in `node --test` and a browser end-to-end test with Playwright. The rest of this README is in Russian.
+A Kahoot-style quiz for a home birthday party. The questions are shown on a wall through a projector,
+and guests answer from their own phones: they scan a QR code, build an avatar and play together in real time.
 
-Квиз в стиле Kahoot для домашней вечеринки. Вопросы показываются на стене через проектор (ноутбук),
-гости отвечают со своих телефонов: сканируют QR-код, собирают себе аватара и играют все вместе.
+- 3 rounds of 10 questions, 4 options each, exactly one correct:
+  1. **Movies**
+  2. **Guess the melody** (music plays from the host laptop through a speaker)
+  3. **Facts about the birthday girl**
+- 10 seconds per question. If everyone has answered, the question closes right away.
+- Scoring: a correct answer gives 1000 points (instant) down to 500 (last second); a wrong answer gives 0.
+- A leaderboard after every question and a podium at the end.
+- Works without internet: only home Wi-Fi is needed.
+- The quiz interface and questions are in Russian.
 
-- 3 раунда по 10 вопросов, 4 варианта ответа, правильный один:
-  1. **Фильмы**
-  2. **Угадай мелодию** (музыка играет с ноутбука через колонку)
-  3. **Факты про именинницу**
-- На ответ 10 секунд. Если ответили все, вопрос закрывается сразу.
-- Очки: за верный ответ от 1000 (мгновенно) до 500 (в последнюю секунду), за неверный 0.
-- После каждого вопроса таблица лидеров, в конце пьедестал.
-- Работает без интернета: нужен только домашний Wi-Fi.
+**Stack:** Node.js 20+, Express 5, Socket.IO, QR codes generated on the server, plain HTML/CSS/JS
+with no build step. Unit tests use the built-in `node --test`; the end-to-end test uses Playwright.
 
-## Установка
+## Installation
 
-Нужен [Node.js](https://nodejs.org) версии 20 или новее.
+You need [Node.js](https://nodejs.org) 20 or newer.
 
 ```bash
 git clone https://github.com/3dendroid/quiz.git
@@ -26,31 +26,31 @@ cd quiz
 npm install
 ```
 
-### Установка на виртуальную машину (Ubuntu / Debian)
+### Installing on a virtual machine (Ubuntu / Debian)
 
-**1. Сеть ВМ — режим «мост».** Иначе телефоны гостей не увидят ВМ: у неё будет
-внутренний адрес вида `10.0.2.15`, недоступный из домашнего Wi-Fi.
+**1. Set the VM network to bridged mode.** Otherwise guests' phones can't reach the VM: it gets an
+internal address such as `10.0.2.15` that is not visible from the home Wi-Fi.
 
-- VirtualBox: Настройки ВМ → Сеть → Адаптер 1 → Тип подключения: **Сетевой мост** (Bridged Adapter),
-  имя — Wi-Fi-адаптер компьютера.
+- VirtualBox: VM Settings → Network → Adapter 1 → Attached to: **Bridged Adapter**,
+  Name: the computer's Wi-Fi adapter.
 - VMware: Network Adapter → **Bridged**.
-- Hyper-V: подключить ВМ к **внешнему** виртуальному коммутатору (External).
+- Hyper-V: connect the VM to an **External** virtual switch.
 
-После перезагрузки ВМ проверьте адрес. Он должен быть из той же сети, что и роутер,
-например `192.168.1.x`:
+After rebooting the VM, check its address. It must be on the same network as the router,
+for example `192.168.1.x`:
 
 ```bash
 hostname -I
 ```
 
-**2. Системные пакеты: git и curl.**
+**2. System packages: git and curl.**
 
 ```bash
 sudo apt-get update && sudo apt-get install -y git curl
 ```
 
-**3. Node.js 22.** В стандартных репозиториях Ubuntu версия бывает слишком старой,
-поэтому ставим из NodeSource:
+**3. Node.js 22.** The version in the default Ubuntu repositories can be too old,
+so install it from NodeSource:
 
 ```bash
 curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
@@ -60,164 +60,166 @@ curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
 sudo apt-get install -y nodejs
 ```
 
-Проверка (нужна версия 20 или новее):
+Check the version (20 or newer is required):
 
 ```bash
 node -v
 ```
 
-**4. Квиз.**
+**4. The quiz.**
 
 ```bash
 git clone https://github.com/3dendroid/quiz.git && cd quiz && npm install
 ```
 
-**5. Открыть порт 3000** (только если включён брандмауэр `ufw`):
+**5. Open port 3000** (only if the `ufw` firewall is enabled):
 
 ```bash
 sudo ufw allow 3000/tcp
 ```
 
-**6. Запуск.** Адрес для QR-кода лучше задать явно: в ВМ бывает несколько сетевых
-интерфейсов (например, `docker0`), и автоматически может выбраться не тот.
-Замените `АДРЕС_ВМ` на адрес из шага 1 (например, `192.168.218.68`):
+**6. Start.** Set the QR code address explicitly: a VM can have several network interfaces
+(for example `docker0`), and the wrong one may be picked automatically.
+Replace `VM_ADDRESS` with the address from step 1 (for example `192.168.218.68`):
 
 ```bash
-PUBLIC_URL=http://АДРЕС_ВМ:3000 npm start
+PUBLIC_URL=http://VM_ADDRESS:3000 npm start
 ```
 
 > [!IMPORTANT]
-> Адрес под QR-кодом на экране ведущего должен совпадать с адресом из `hostname -I`.
-> Проверьте с телефона: наберите этот адрес в браузере вручную. Если не открывается —
-> проверьте, что IP телефона начинается так же (например, `192.168.218.`). Если нет —
-> ВМ подключена не к той сети: в настройках сетевого моста выберите Wi-Fi-адаптер компьютера.
+> The address under the QR code on the host screen must match the output of `hostname -I`.
+> Test it from a phone by typing the address into the browser. If it doesn't open, check that
+> the phone's IP starts the same way (for example `192.168.218.`). If it doesn't, the VM is on
+> the wrong network: in the bridged adapter settings, pick the computer's Wi-Fi adapter.
 
-**7. Экран ведущего.** Откройте `http://<адрес ВМ>:3000/host` в браузере на компьютере,
-к которому подключены проектор и колонка (это может быть сам компьютер-хозяин ВМ).
-Музыка играет там, где открыт экран ведущего.
+**7. Host screen.** Open `http://<VM address>:3000/host` in a browser on the computer that the
+projector and speaker are connected to (this can be the VM's host computer itself).
+Music plays wherever the host screen is open. Close any `/host` tab inside the VM,
+otherwise the music plays in both places.
 
-Перед праздником отключите на компьютере спящий режим, иначе ВМ уснёт вместе с ним.
+Before the party, turn off sleep mode on the computer, or the VM will go to sleep with it.
 
-## Запуск
+## Running
 
 ```bash
 npm start
 ```
 
-В консоли появятся два адреса:
+The console prints two addresses:
 
 ```
 Экран ведущего (откройте на ноутбуке): http://localhost:3000/host
 Адрес для гостей (в QR-коде):          http://192.168.1.23:3000
 ```
 
-Откройте экран ведущего в браузере на ноутбуке и выведите его на проектор (F11 — полный экран).
-QR-код уже ведёт на адрес ноутбука в домашней сети.
+The first is the host screen, the second is the guest address encoded in the QR code.
+Open the host screen in a browser and put it on the projector (F11 for full screen).
 
-Управление: кнопка «Далее» в правом нижнем углу или **пробел**.
-Кнопка «Начать игру» заодно разрешает браузеру включать звук.
+Controls: the «Далее» (Next) button in the bottom-right corner, or the **space bar**.
+The «Начать игру» (Start game) button also allows the browser to play sound.
 
-## Подготовка вопросов
+## Preparing the questions
 
-Все вопросы лежат в [`questions.json`](questions.json):
+All questions are in [`questions.json`](questions.json):
 
 ```json
-{ "text": "Кто снял фильм «Титаник»?", "options": ["Спилберг", "Кэмерон", "Нолан", "Скотт"], "correct": 1 }
+{ "text": "Кто снял фильм «Титаник» (1997)?", "options": ["Стивен Спилберг", "Джеймс Кэмерон", "Кристофер Нолан", "Ридли Скотт"], "correct": 1 }
 ```
 
-- `options` — ровно 4 варианта.
-- `correct` — номер правильного варианта **с нуля** (0 — первый, 3 — последний).
-- `audio` — имя mp3-файла из `public/audio/` (для раунда с мелодиями).
-- `time` — необязательно: своё время на вопрос в секундах (по умолчанию 10).
+- `options`: exactly 4 options.
+- `correct`: the index of the correct option, **starting from zero** (0 is the first, 3 is the last).
+- `audio`: the name of an mp3 file in `public/audio/` (for the melody round).
+- `time`: optional, a custom time for the question in seconds (default 10).
 
-Что нужно заполнить:
+What's in each round:
 
-1. **Раунд «Фильмы»** уже заполнен, можно поменять.
-2. **Раунд «Угадай мелодию».** Вопросы и варианты уже заполнены. Нужны только сами mp3:
-   найдите песни у себя (купленные, из своей фонотеки), вырежьте узнаваемый отрывок
-   и положите в `public/audio/` под этими именами. Сами mp3 в git не попадают (`.gitignore`):
-   репозиторий публичный, а музыка чужая.
+1. **Movies.** Already filled in; feel free to change it.
+2. **Guess the melody.** The questions and options are already filled in. Only the mp3 files are
+   needed: find the songs in your own collection, cut a recognizable fragment and put it into
+   `public/audio/` under these names. The mp3 files are not committed (`.gitignore`): the repository
+   is public and the music belongs to other people.
 
-   | Файл | Песня | Какой отрывок брать |
+   | File | Song | Which fragment to use |
    |---|---|---|
-   | `song01.mp3` | Michael Jackson — «Billie Jean» | басовое вступление в самом начале |
-   | `song02.mp3` | ABBA — «Dancing Queen» | первый припев «You can dance…» |
-   | `song03.mp3` | Кино — «Группа крови» | гитарное вступление |
-   | `song04.mp3` | Nena — «99 Luftballons» | первый куплет |
-   | `song05.mp3` | Coldplay — «Viva la Vida» | вступление со струнными |
-   | `song06.mp3` | BTS — «Dynamite» | первый припев |
-   | `song07.mp3` | Queen — «Bohemian Rhapsody» | «Mama, just killed a man…» |
-   | `song08.mp3` | Руки Вверх! — «Крошка моя» | припев |
-   | `song09.mp3` | Ed Sheeran — «Shape of You» | вступление (маримба) |
-   | `song10.mp3` | PSY — «Gangnam Style» | «Oppan Gangnam style» |
+   | `song01.mp3` | Michael Jackson — «Billie Jean» | the bass intro at the very start |
+   | `song02.mp3` | ABBA — «Dancing Queen» | the first chorus, "You can dance…" |
+   | `song03.mp3` | Кино (Kino) — «Группа крови» ("Blood Type") | the guitar intro |
+   | `song04.mp3` | Nena — «99 Luftballons» | the first verse |
+   | `song05.mp3` | Coldplay — «Viva la Vida» | the string intro |
+   | `song06.mp3` | BTS — «Dynamite» | the first chorus |
+   | `song07.mp3` | Queen — «Bohemian Rhapsody» | "Mama, just killed a man…" |
+   | `song08.mp3` | Руки Вверх! (Ruki Vverkh!) — «Крошка моя» ("My Baby") | the chorus |
+   | `song09.mp3` | Ed Sheeran — «Shape of You» | the marimba intro |
+   | `song10.mp3` | PSY — «Gangnam Style» | "Oppan Gangnam style" |
 
-   Порядок специально смешан: мировые хиты, русские, немецкий, K-pop.
-   Если отрывок с названием песни в словах кажется слишком лёгким, возьмите проигрыш без слов.
+   The order is mixed on purpose: international hits, Russian, German and K-pop.
+   If a fragment that sings the song title feels too easy, use an instrumental part instead.
 
-   **Как вырезать отрывок** (на ВМ один раз поставить `sudo apt-get install -y ffmpeg`).
-   `-ss` — откуда начинать (мин:сек), `-t 15` — длина 15 секунд, плавное начало и конец:
+   **How to cut a fragment** (install it on the VM once: `sudo apt-get install -y ffmpeg`).
+   `-ss` is the start position (min:sec), `-t 15` is the length in seconds; the fragment fades in and out:
 
    ```bash
    ffmpeg -ss 0:45 -t 15 -i "Bohemian Rhapsody.mp3" -af "afade=t=in:d=0.5,afade=t=out:st=14:d=1" -q:a 2 public/audio/song07.mp3
    ```
 
-   Время начала подбирайте на слух в любом плеере. На ответ 10 секунд, отрывок на 15 — с запасом.
-3. **Раунд «Факты про именинницу».** 10 вопросов про Сашу уже заполнены: от детства к путешествиям,
-   Германии, любимым вещам и ценностям.
+   Find the start position by ear in any player. Answers take 10 seconds, so a 15-second fragment leaves some margin.
+3. **Facts about the birthday girl.** 10 questions about Sasha, ordered from childhood to travels,
+   Germany, favourite things and values.
 
-Проверка файла после правки:
+Check the file after editing:
 
 ```bash
 npm test
 ```
 
-Тест проверяет, что в каждом раунде 10 вопросов, у каждого 4 варианта и правильный номер от 0 до 3.
+The test checks that every round has 10 questions, each with 4 options and a correct index from 0 to 3,
+and that the melody round has real options and one file per question.
 
-## Чек-лист в день праздника
+## Party-day checklist
 
-- [ ] Ноутбук подключён к **домашнему Wi-Fi** (не к мобильному интернету) и к зарядке.
-- [ ] Отключён спящий режим ноутбука.
-- [ ] Проектор подключён; экран в режиме «Дублировать» или окно перенесено на проектор.
-- [ ] Колонка подключена, громкость проверена.
-- [ ] `npm start`, открыт `http://localhost:3000/host`, полный экран (F11).
-- [ ] Гостям сказать: «Подключитесь к Wi-Fi <имя сети>, потом сканируйте код».
-- [ ] Гостям с iPhone: если браузер (Brave, Chrome…) спросит «доступ к локальной сети» —
-      нажать «Разрешить». Иначе будет ошибка `ERR_LOCAL_NETWORK_PERMISSION_MISSING`.
-      Если уже отказали: Настройки iPhone → <браузер> → Локальная сеть. Safari разрешения не просит.
-- [ ] Когда все в лобби, нажать «Начать игру».
+- [ ] The laptop is on the **home Wi-Fi** (not mobile data) and plugged in.
+- [ ] Sleep mode is off.
+- [ ] The projector is connected; the screen is mirrored, or the browser window is moved to the projector.
+- [ ] The speaker is connected and the volume is checked.
+- [ ] `npm start` is running, `/host` is open, full screen (F11).
+- [ ] Tell the guests: "Join the Wi-Fi <network name>, then scan the code."
+- [ ] Guests with an iPhone: if the browser (Brave, Chrome…) asks for "local network" access,
+      tap "Allow". Otherwise they get the error `ERR_LOCAL_NETWORK_PERMISSION_MISSING`.
+      If they already declined: iPhone Settings → <browser> → Local Network. Safari doesn't ask.
+- [ ] When everyone is in the lobby, press «Начать игру» (Start game).
 
-Если гость случайно закрыл вкладку или обновил страницу, пусть снова откроет ссылку:
-очки и аватар сохранятся.
+If a guest closes the tab or reloads the page by accident, they just open the link again:
+their score and avatar are kept.
 
-Если IP не подошёл (например, у ноутбука несколько сетей), задайте адрес вручную:
+If the address is wrong (for example, the computer is on several networks), set it manually:
 
 ```bash
-PUBLIC_URL=http://ВАШ_IP:3000 npm start
+PUBLIC_URL=http://YOUR_IP:3000 npm start
 ```
 
-где `ВАШ_IP` — адрес компьютера в домашней сети.
+where `YOUR_IP` is the computer's address on the home network.
 
-## Структура проекта
+## Project structure
 
 ```
 server/
-  index.js       сервер: страницы, QR-код, Socket.IO, таймер
-  game.js        правила игры: фазы, ответы, очки
-  network.js     определение адреса ноутбука для QR-кода
+  index.js       server: pages, QR code, Socket.IO, timer
+  game.js        game rules: phases, answers, scoring
+  network.js     detects the computer's address for the QR code
 public/
-  host.html/js   экран ведущего (проектор)
-  index.html     телефон гостя
-  player.js      логика телефона: имя, аватар, ответы
-  avatar.js      сборка аватара из SVG-деталей
-  style.css      стили обоих экранов
-  audio/         mp3 для раунда «Угадай мелодию»
-questions.json   все вопросы
-tests/           тесты
+  host.html/js   host screen (projector)
+  index.html     guest's phone
+  player.js      phone logic: name, avatar, answers
+  avatar.js      builds the avatar from SVG parts
+  style.css      styles for both screens
+  audio/         mp3 files for the melody round (not in git)
+questions.json   all questions
+tests/           tests
 ```
 
-## Тесты
+## Tests
 
 ```bash
-npm test            # логика игры и проверка questions.json
-npm run test:e2e    # сквозной тест в браузере (нужен Playwright: npm i -D playwright && npx playwright install chromium)
+npm test            # game logic and questions.json checks
+npm run test:e2e    # browser end-to-end test (needs Playwright: npm i -D playwright && npx playwright install chromium)
 ```
