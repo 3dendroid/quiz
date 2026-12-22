@@ -78,13 +78,15 @@ git clone https://github.com/3dendroid/quiz.git && cd quiz && npm install
 sudo ufw allow 3000/tcp
 ```
 
-**6. Start.** Set the QR code address explicitly: a VM can have several network interfaces
-(for example `docker0`), and the wrong one may be picked automatically.
-Replace `VM_ADDRESS` with the address from step 1 (for example `192.168.218.68`):
+**6. Start.** Copy this command as is: it goes to the quiz folder and puts the VM's own address
+(the first one from `hostname -I`) into the QR code. Run it from any folder:
 
 ```bash
-PUBLIC_URL=http://VM_ADDRESS:3000 npm start
+cd ~/quiz && PUBLIC_URL=http://$(hostname -I | cut -d' ' -f1):3000 npm start
 ```
+
+If `hostname -I` prints several addresses (for example, a `docker0` one first), pick the home
+network one by hand: `PUBLIC_URL=http://192.168.218.68:3000 npm start`, with your own address.
 
 > [!IMPORTANT]
 > The address under the QR code on the host screen must match the output of `hostname -I`.
