@@ -112,3 +112,8 @@ body.host { height: 100vh; overflow: hidden; display: flex; flex-direction: colu
 .podium-col.second .block { height: 10vw; background: rgba(192, 192, 192, .5); }
 .podium-col.third .block { height: 7vw; background: rgba(205, 127, 50, .5); }
 .rest { display: flex; flex-wrap: wrap; justify-content: center; gap: .5vw 2vw; font-size: 1.4vw; margin-top: 1vw; color: var(--muted); }
+
+/* Финал: конфетти и эмоджи падают позади подиума */
+#party { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+#party span { position: absolute; top: -6vw; animation: fall linear infinite; will-change: transform; }
+@keyframes fall { to { transform: translate(var(--sway), calc(100vh + 12vw)) rotate(var(--turn)); } }

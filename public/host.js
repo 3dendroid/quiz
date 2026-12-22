@@ -93,6 +93,7 @@
     $('next').hidden = s.phase === 'final';
     cancelAnimationFrame(timerFrame);
     syncAudio(s);
+    syncParty(s.phase === 'final');
     const stage = $('stage');
     const q = s.question;
 
@@ -163,10 +164,29 @@
           <h1 class="center">🏆 Итоги квиза</h1>
           <div class="podium">${step(second, 2, 'second')}${step(first, 1, 'first')}${step(third, 3, 'third')}</div>
           <div class="rest">${s.players.slice(3).map((p, i) => `<span>${i + 4}. ${esc(p.name)} — ${p.score}</span>`).join('')}</div>
-          <h2 class="center">С днём рождения! 🎉</h2>`;
+          <h2 class="center">С днём рождения, Саша! 🎉</h2>`;
         break;
       }
     }
+  }
+
+  // Конфетти и эмоджи на финале. Отдельный слой, а не #stage: перерисовка экрана не сбивает анимацию
+  function syncParty(on) {
+    const party = $('party');
+    if (!on) { party.innerHTML = ''; return; }
+    if (party.childElementCount) return;
+    const EMOJI = ['🎉', '🎈', '🎂', '🎁', '🥳', '🎊', '💖', '✨'];
+    const COLORS = ['#ff4f8b', '#ffd23f', '#3bceac', '#4ea8ff', '#ff8c42', '#ffffff'];
+    const rnd = (min, max) => min + Math.random() * (max - min);
+    party.innerHTML = Array.from({ length: 150 }, (_, i) => {
+      const emoji = i % 5 === 0;
+      const look = emoji
+        ? `font-size:${rnd(2, 4)}vw`
+        : `width:${rnd(.5, .9)}vw;height:${rnd(.9, 1.6)}vw;background:${COLORS[i % COLORS.length]}`;
+      const turn = emoji ? rnd(-40, 40) : rnd(-1080, 1080);
+      return `<span style="left:${rnd(0, 98)}%;${look};--sway:${rnd(-8, 8)}vw;--turn:${turn}deg;`
+        + `animation-duration:${rnd(4, 9)}s;animation-delay:${rnd(0, 6)}s">${emoji ? EMOJI[(i / 5) % EMOJI.length] : ''}</span>`;
+    }).join('');
   }
 
   function tickTimer() {

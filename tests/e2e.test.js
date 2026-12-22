@@ -170,3 +170,21 @@ test('melody question without an mp3 shows no warning on the wall', () => withGa
   await missing;
   assert.match(await host.textContent('.audio-note'), /Слушаем/);
 }));
+
+test('final screen shows confetti that survives updates', () => withGame(3109, async ({ host, join }) => {
+  await join('Аня');
+  await host.waitForSelector('.player-card');
+  assert.strictEqual(await host.locator('#party span').count(), 0);
+  for (let i = 0; i < 40 && await host.getAttribute('body', 'data-phase') !== 'final'; i++) {
+    await host.click('#next');
+    await host.waitForTimeout(100);
+  }
+  await host.waitForSelector('body[data-phase="final"]');
+  assert.ok(await host.locator('#party span').count() > 50);
+  assert.match(await host.textContent('#party'), /🎈/);
+  assert.match(await host.textContent('#stage'), /С днём рождения, Саша!/);
+  await host.evaluate(() => { document.querySelector('#party span').dataset.same = '1'; });
+  await join('Боря'); // новый гость → экран перерисовывается
+  await host.waitForFunction(() => /Боря/.test(document.querySelector('.podium').textContent));
+  assert.strictEqual(await host.locator('#party span[data-same]').count(), 1);
+}));
