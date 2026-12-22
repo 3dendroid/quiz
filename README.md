@@ -157,14 +157,16 @@ What's in each round:
    The order is mixed on purpose: international hits, Russian, German and K-pop.
    If a fragment that sings the song title feels too easy, use an instrumental part instead.
 
-   **How to cut a fragment** (install it on the VM once: `sudo apt-get install -y ffmpeg`).
-   `-ss` is the start position (min:sec), `-t 15` is the length in seconds; the fragment fades in and out:
+   **How to cut the fragments** (install ffmpeg on the VM once: `sudo apt-get install -y ffmpeg`).
+   Put the full songs into one folder and run the script. It finds each song by its title in the
+   file name, cuts 15 seconds and saves it under the right number:
 
    ```bash
-   ffmpeg -ss 0:45 -t 15 -i "Bohemian Rhapsody.mp3" -af "afade=t=in:d=0.5,afade=t=out:st=14:d=1" -q:a 2 public/audio/song07.mp3
+   cd ~/quiz && ./cut-songs.sh ~/Downloads
    ```
 
-   Find the start position by ear in any player. Answers take 10 seconds, so a 15-second fragment leaves some margin.
+   The start times are approximate. Listen to the results, change the times in the table at the top
+   of `cut-songs.sh` if needed, and run it again.
 3. **Facts about the birthday girl.** 10 questions about Sasha, ordered from childhood to travels,
    Germany, favourite things and values.
 
@@ -216,6 +218,7 @@ public/
   style.css      styles for both screens
   audio/         mp3 files for the melody round (not in git)
 questions.json   all questions
+cut-songs.sh     cuts the melody round fragments from full songs
 tests/           tests
 ```
 
