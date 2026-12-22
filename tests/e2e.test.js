@@ -144,3 +144,16 @@ test('guest editing avatar is taken into the game when it starts', () => withGam
   await host.click('#next');
   await anya.waitForSelector('#screen-game.active', { timeout: 2000 });
 }));
+
+test('guest can change their name in the lobby', () => withGame(3107, async ({ host, join }) => {
+  const anya = await join('Аня');
+  await host.waitForFunction(() => /Аня/.test(document.querySelector('.cards').textContent));
+  await anya.click('#edit-avatar');
+  await anya.waitForSelector('#screen-editor.active');
+  assert.strictEqual(await anya.inputValue('#editor-name'), 'Аня');
+  await anya.fill('#editor-name', 'Анна');
+  await anya.click('#editor-done');
+  await host.waitForFunction(() => /Анна/.test(document.querySelector('.cards').textContent), null, { timeout: 2000 });
+  await anya.waitForFunction(() => document.querySelector('#me-name').textContent === 'Анна', null, { timeout: 2000 });
+  assert.strictEqual(await host.locator('.player-card').count(), 1);
+}));

@@ -47,6 +47,7 @@
 
   // ---------- Редактор аватара ----------
   function openEditor() {
+    $('editor-name').value = name;
     show('editor');
     renderEditor();
   }
@@ -69,7 +70,10 @@
     renderEditor();
   };
   $('editor-random').onclick = () => { avatar = Avatar.random(); renderEditor(); };
-  $('editor-done').onclick = join;
+  $('editor-done').onclick = () => {
+    name = $('editor-name').value.trim() || name; // пустое поле — оставляем старое имя
+    join();
+  };
 
   // ---------- Игра ----------
   socket.on('state', (s) => {
@@ -106,7 +110,7 @@
             <div class="avatar-big">${Avatar.render(you.avatar)}</div>
             <h2>Ты в игре!</h2>
             <p class="muted">Ждём, пока ведущий начнёт…</p>
-            <button id="edit-avatar" class="secondary">✏️ Изменить аватара</button>
+            <button id="edit-avatar" class="secondary">✏️ Изменить имя и аватара</button>
           </div>`;
         $('edit-avatar').onclick = () => { avatar = { ...you.avatar }; openEditor(); };
         break;
