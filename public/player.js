@@ -162,7 +162,7 @@
             <h1>${['🏆', '🥈', '🥉'][you.place - 1] || '🎉'} ${you.place} место</h1>
             <div class="avatar-big">${Avatar.render(you.avatar)}</div>
             <h2>${you.score} очков</h2>
-            <p>Спасибо за игру! С днём рождения! 🎂</p>
+            <p>Спасибо за игру! С днём рождения, Саша! 🎂</p>
           </div>`;
         break;
     }
