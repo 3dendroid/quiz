@@ -12,8 +12,6 @@
   let audioKey = null;
   let audioUnlocked = false;
   let timerFrame = null;
-  let sound = null; // AudioContext: браузер разрешает его только после клика ведущего
-  let lastTick = null; // «шаг-секунда» последнего тика, чтобы не тикать дважды
 
   socket.on('connect', () => socket.emit('host:hello'));
   socket.on('state', (s) => {
@@ -27,7 +25,6 @@
       audioUnlocked = true;
       music.src = SILENCE;
       music.play().catch(() => {});
-      sound = new AudioContext();
     }
     if (state) socket.emit('host:next', { step: state.step });
   }
@@ -37,30 +34,6 @@
     e.preventDefault();
     if (!e.repeat) next(); // зажатый пробел не листает игру
   });
-
-  // ---------- Звуки ----------
-  // Синтезируются в браузере, без файлов. at и length — в секундах.
-  function note(freq, at, length, type, volume) {
-    if (!sound) return;
-    const t = sound.currentTime + at;
-    const osc = sound.createOscillator();
-    const gain = sound.createGain();
-    osc.type = type;
-    osc.frequency.value = freq;
-    gain.gain.setValueAtTime(0, t);
-    gain.gain.linearRampToValueAtTime(volume, t + 0.01);
-    gain.gain.exponentialRampToValueAtTime(0.001, t + length);
-    osc.connect(gain).connect(sound.destination);
-    osc.start(t);
-    osc.stop(t + length);
-  }
-  const tick = () => note(1000, 0, 0.08, 'square', 0.25);
-  function fanfare() {
-    // до-до-до-ми-до-ми и финальный аккорд
-    [[523, 0, .15], [523, .17, .15], [523, .34, .15], [659, .51, .35], [523, .88, .15], [659, 1.05, .3]]
-      .forEach(([f, at, len]) => note(f, at, len, 'sawtooth', 0.2));
-    [523, 659, 784, 1047].forEach((f) => note(f, 1.37, 1.8, 'sawtooth', 0.12));
-  }
 
   // ---------- Музыка ----------
   function syncAudio(s) {
@@ -202,7 +175,6 @@
     const party = $('party');
     if (!on) { party.innerHTML = ''; return; }
     if (party.childElementCount) return;
-    fanfare();
     const EMOJI = ['🎉', '🎈', '🎂', '🎁', '🥳', '🎊', '💖', '✨'];
     const COLORS = ['#ff4f8b', '#ffd23f', '#3bceac', '#4ea8ff', '#ff8c42', '#ffffff'];
     const rnd = (min, max) => min + Math.random() * (max - min);
@@ -222,14 +194,7 @@
     const bar = $('timer-bar');
     const sec = $('seconds');
     if (bar) bar.style.width = (100 * left) / state.timeMs + '%';
-    const seconds = Math.ceil(left / 1000);
-    if (sec) sec.textContent = seconds;
-    // В раунде с мелодиями не тикаем, чтобы не мешать песне
-    const key = `${state.step}-${seconds}`;
-    if (seconds >= 1 && seconds <= 3 && !state.question.audio && key !== lastTick) {
-      lastTick = key;
-      tick();
-    }
+    if (sec) sec.textContent = Math.ceil(left / 1000);
     if (left > 0) timerFrame = requestAnimationFrame(tickTimer);
   }
 })();

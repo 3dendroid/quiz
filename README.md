@@ -189,7 +189,6 @@ and that the melody round has real options and one file per question.
 - [ ] Sleep mode is off.
 - [ ] The projector is connected; the screen is mirrored, or the browser window is moved to the projector.
 - [ ] The speaker is connected and the volume is checked.
-      The ticking and the final fanfare play from the host laptop, the songs from the phone.
 - [ ] The melody playlist is ready on the phone: right order, shuffle off, connected to the speaker.
 - [ ] `npm start` is running, `/host` is open, full screen (F11).
 - [ ] Tell the guests: "Join the Wi-Fi <network name>, then scan the code."
