@@ -22,7 +22,3 @@ test('melody round has real options, one file per question', () => {
   assert.deepStrictEqual(songs.map((q) => q.audio), songs.map((_, i) => `song${String(i + 1).padStart(2, '0')}.mp3`));
   assert.strictEqual(new Set(songs.map((q) => q.options[q.correct])).size, songs.length, 'songs repeat');
 });
-
-test('melody round gives 20 seconds: the host starts songs by hand', () => {
-  for (const q of rounds[1].questions) assert.strictEqual(q.time, 20);
-});

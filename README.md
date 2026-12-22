@@ -7,7 +7,7 @@ and guests answer from their own phones: they scan a QR code, build an avatar an
   1. **Movies**
   2. **Guess the melody** (the host plays the songs from a playlist)
   3. **Facts about the birthday girl**
-- 10 seconds per question, 20 in the melody round. If everyone has answered, the question closes right away.
+- 10 seconds per question. If everyone has answered, the question closes right away.
 - Scoring: a correct answer gives 1000 points (instant) down to 500 (last second); a wrong answer gives 0.
 - A leaderboard after every question and a podium at the end.
 - Works without internet: only home Wi-Fi is needed.
