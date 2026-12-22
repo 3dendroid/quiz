@@ -188,3 +188,37 @@ test('final screen shows confetti that survives updates', () => withGame(3109, a
   await host.waitForFunction(() => /Боря/.test(document.querySelector('.podium').textContent));
   assert.strictEqual(await host.locator('#party span[data-same]').count(), 1);
 }));
+
+test('host ticks in the last seconds and plays a fanfare once', () => withGame(3112, async ({ host, join }) => {
+  await host.evaluate(() => {
+    window.notes = [];
+    const start = OscillatorNode.prototype.start;
+    OscillatorNode.prototype.start = function (...a) { window.notes.push(document.body.dataset.phase); return start.apply(this, a); };
+  });
+  const played = (phase) => host.evaluate((p) => window.notes.filter((x) => x === p).length, phase);
+  await join('Аня');
+  await host.waitForSelector('.player-card');
+  await host.click('#next');
+  await host.waitForSelector('body[data-phase="roundIntro"]');
+  await host.click('#next');
+  await host.waitForSelector('body[data-phase="question"]');
+  assert.strictEqual(await played('question'), 0); // сначала тихо
+  await host.waitForSelector('body[data-phase="reveal"]', { timeout: 15000 });
+  assert.strictEqual(await played('question'), 3); // 3, 2, 1
+  for (const phase of ['leaderboard', 'question']) {
+    await host.click('#next');
+    await host.waitForSelector(`body[data-phase="${phase}"]`);
+  }
+  await host.waitForSelector('body[data-phase="reveal"]', { timeout: 15000 });
+  assert.strictEqual(await played('question'), 3); // вопрос с мелодией — без тиканья
+  for (let i = 0; i < 40 && await host.getAttribute('body', 'data-phase') !== 'final'; i++) {
+    await host.click('#next');
+    await host.waitForTimeout(100);
+  }
+  await host.waitForSelector('body[data-phase="final"]');
+  const fanfare = await played('final');
+  assert.ok(fanfare > 0);
+  await join('Боря'); // перерисовка экрана не запускает фанфары снова
+  await host.waitForFunction(() => /Боря/.test(document.querySelector('.podium').textContent));
+  assert.strictEqual(await played('final'), fanfare);
+}));
