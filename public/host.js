@@ -11,7 +11,6 @@
   let state = null;
   let audioKey = null;
   let audioUnlocked = false;
-  let audioMissing = null; // ключ вопроса, у которого не нашёлся файл
   let timerFrame = null;
 
   socket.on('connect', () => socket.emit('host:hello'));
@@ -53,12 +52,8 @@
     }
   }
   music.addEventListener('error', () => {
-    if (audioKey) {
-      audioMissing = audioKey;
-      console.warn('Файл мелодии не найден:', music.src);
-      const note = document.querySelector('.audio-note');
-      if (note) note.textContent = '⚠️ Файл мелодии не найден';
-    }
+    // Не ошибка: без mp3 ведущий включает песни сам, из плейлиста
+    if (audioKey) console.warn('Файл мелодии не найден:', music.src);
   });
 
   // ---------- Экраны ----------
@@ -132,7 +127,7 @@
           </div>
           <div class="timer"><div id="timer-bar"></div></div>
           <h1 class="host-q">${esc(q.text)}</h1>
-          ${q.audio ? `<div class="audio-note">${audioMissing === audioKey ? '⚠️ Файл мелодии не найден' : '🎵 Слушаем…'}</div>` : ''}
+          ${q.audio ? `<div class="audio-note">🎵 Слушаем…</div>` : ''}
           ${options(s)}
           <div class="answered">Ответили: ${s.answeredCount}/${s.players.length}</div>`;
         tickTimer();

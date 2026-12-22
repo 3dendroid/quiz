@@ -110,6 +110,7 @@
       {
         "text": "Что это за песня?",
         "audio": "song01.mp3",
+        "time": 20,
         "options": [
           "Prince — «Purple Rain»",
           "Lionel Richie — «Hello»",
@@ -121,6 +122,7 @@
       {
         "text": "Что это за песня?",
         "audio": "song02.mp3",
+        "time": 20,
         "options": [
           "ABBA — «Dancing Queen»",
           "Boney M. — «Rasputin»",
@@ -132,6 +134,7 @@
       {
         "text": "Что это за песня?",
         "audio": "song03.mp3",
+        "time": 20,
         "options": [
           "Кино — «Звезда по имени Солнце»",
           "ДДТ — «Что такое осень»",
@@ -143,6 +146,7 @@
       {
         "text": "Что это за песня?",
         "audio": "song04.mp3",
+        "time": 20,
         "options": [
           "Rammstein — «Du hast»",
           "Nena — «99 Luftballons»",
@@ -154,6 +158,7 @@
       {
         "text": "Что это за песня?",
         "audio": "song05.mp3",
+        "time": 20,
         "options": [
           "Coldplay — «Yellow»",
           "Imagine Dragons — «Believer»",
@@ -165,6 +170,7 @@
       {
         "text": "Что это за песня?",
         "audio": "song06.mp3",
+        "time": 20,
         "options": [
           "BLACKPINK — «How You Like That»",
           "BTS — «Dynamite»",
@@ -176,6 +182,7 @@
       {
         "text": "Что это за песня?",
         "audio": "song07.mp3",
+        "time": 20,
         "options": [
           "Queen — «We Are the Champions»",
           "The Beatles — «Hey Jude»",
@@ -187,6 +194,7 @@
       {
         "text": "Что это за песня?",
         "audio": "song08.mp3",
+        "time": 20,
         "options": [
           "Руки Вверх! — «Крошка моя»",
           "Руки Вверх! — «18 мне уже»",
@@ -198,6 +206,7 @@
       {
         "text": "Что это за песня?",
         "audio": "song09.mp3",
+        "time": 20,
         "options": [
           "Ed Sheeran — «Perfect»",
           "Dua Lipa — «Don't Start Now»",
@@ -209,6 +218,7 @@
       {
         "text": "Что это за песня?",
         "audio": "song10.mp3",
+        "time": 20,
         "options": [
           "Las Ketchup — «Aserejé»",
           "PSY — «Gangnam Style»",

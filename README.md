@@ -5,9 +5,9 @@ and guests answer from their own phones: they scan a QR code, build an avatar an
 
 - 3 rounds of 10 questions, 4 options each, exactly one correct:
   1. **Movies**
-  2. **Guess the melody** (music plays from the host laptop through a speaker)
+  2. **Guess the melody** (the host plays the songs from a playlist)
   3. **Facts about the birthday girl**
-- 10 seconds per question. If everyone has answered, the question closes right away.
+- 10 seconds per question, 20 in the melody round. If everyone has answered, the question closes right away.
 - Scoring: a correct answer gives 1000 points (instant) down to 500 (last second); a wrong answer gives 0.
 - A leaderboard after every question and a podium at the end.
 - Works without internet: only home Wi-Fi is needed.
@@ -136,12 +136,12 @@ All questions are in [`questions.json`](questions.json):
 What's in each round:
 
 1. **Movies.** Already filled in; feel free to change it.
-2. **Guess the melody.** The questions and options are already filled in. Only the mp3 files are
-   needed: find the songs in your own collection, cut a recognizable fragment and put it into
-   `public/audio/` under these names. The mp3 files are not committed (`.gitignore`): the repository
-   is public and the music belongs to other people.
+2. **Guess the melody.** The questions and options are already filled in. Make a
+   playlist of these songs in this order and start each one by hand from a phone connected to the
+   speaker when its question appears on the wall. Turn shuffle off and keep the playlist off the
+   projected screen: it shows the answers.
 
-   | File | Song | Which fragment to use |
+   | File (optional) | Song | Which fragment to use |
    |---|---|---|
    | `song01.mp3` | Michael Jackson — «Billie Jean» | the bass intro at the very start |
    | `song02.mp3` | ABBA — «Dancing Queen» | the first chorus, "You can dance…" |
@@ -157,7 +157,11 @@ What's in each round:
    The order is mixed on purpose: international hits, Russian, German and K-pop.
    If a fragment that sings the song title feels too easy, use an instrumental part instead.
 
-   **How to cut the fragments** (install ffmpeg on the VM once: `sudo apt-get install -y ffmpeg`).
+   **Optional: automatic playback.** If you have the songs as files, the quiz can play the fragments
+   itself: it plays `public/audio/song01.mp3` … `song10.mp3` when they exist. They are not committed
+   (`.gitignore`): the repository is public and the music belongs to other people.
+
+   To cut the fragments (install ffmpeg on the VM once: `sudo apt-get install -y ffmpeg`).
    Put the full songs into one folder and run the script. It finds each song by its title in the
    file name, cuts 15 seconds and saves it under the right number:
 
@@ -185,6 +189,7 @@ and that the melody round has real options and one file per question.
 - [ ] Sleep mode is off.
 - [ ] The projector is connected; the screen is mirrored, or the browser window is moved to the projector.
 - [ ] The speaker is connected and the volume is checked.
+- [ ] The melody playlist is ready on the phone: right order, shuffle off, connected to the speaker.
 - [ ] `npm start` is running, `/host` is open, full screen (F11).
 - [ ] Tell the guests: "Join the Wi-Fi <network name>, then scan the code."
 - [ ] Guests with an iPhone: if the browser (Brave, Chrome…) asks for "local network" access,

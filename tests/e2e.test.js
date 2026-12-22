@@ -157,3 +157,16 @@ test('guest can change their name in the lobby', () => withGame(3107, async ({ h
   await anya.waitForFunction(() => document.querySelector('#me-name').textContent === 'Анна', null, { timeout: 2000 });
   assert.strictEqual(await host.locator('.player-card').count(), 1);
 }));
+
+test('melody question without an mp3 shows no warning on the wall', () => withGame(3108, async ({ host, join }) => {
+  await join('Аня');
+  await host.waitForSelector('.player-card');
+  const missing = host.waitForEvent('console', (m) => /Файл мелодии не найден/.test(m.text()));
+  // лобби → раунд → вопрос 1 → ответ → лидеры → вопрос 2 (файла missing.mp3 нет)
+  for (const phase of ['roundIntro', 'question', 'reveal', 'leaderboard', 'question']) {
+    await host.click('#next');
+    await host.waitForSelector(`body[data-phase="${phase}"]`);
+  }
+  await missing;
+  assert.match(await host.textContent('.audio-note'), /Слушаем/);
+}));
