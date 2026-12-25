@@ -38,11 +38,12 @@
   // ---------- Музыка ----------
   function syncAudio(s) {
     const q = s.question;
-    if (s.phase === 'question' && q && q.audio) {
-      const key = `${s.roundIndex}-${s.questionIndex}`;
+    const file = s.phase === 'final' ? 'final.mp3' : s.phase === 'question' && q && q.audio;
+    if (file) {
+      const key = s.phase === 'final' ? 'final' : `${s.roundIndex}-${s.questionIndex}`;
       if (audioKey !== key) {
         audioKey = key;
-        music.src = '/audio/' + encodeURIComponent(q.audio);
+        music.src = '/audio/' + encodeURIComponent(file);
         music.currentTime = 0;
         music.play().catch((e) => console.warn('Не удалось включить музыку:', e.message));
       }
@@ -52,7 +53,7 @@
     }
   }
   music.addEventListener('error', () => {
-    // Не ошибка: без mp3 ведущий включает песни сам, из плейлиста
+    // Не ошибка: mp3 необязательны, без них ведущий включает песни сам
     if (audioKey) console.warn('Файл мелодии не найден:', music.src);
   });
 

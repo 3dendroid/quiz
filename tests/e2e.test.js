@@ -175,6 +175,8 @@ test('final screen shows confetti that survives updates', () => withGame(3109, a
   await join('Аня');
   await host.waitForSelector('.player-card');
   assert.strictEqual(await host.locator('#party span').count(), 0);
+  let songLoads = 0;
+  host.on('request', (r) => { if (r.url().endsWith('/audio/final.mp3')) songLoads += 1; });
   for (let i = 0; i < 40 && await host.getAttribute('body', 'data-phase') !== 'final'; i++) {
     await host.click('#next');
     await host.waitForTimeout(100);
@@ -187,4 +189,5 @@ test('final screen shows confetti that survives updates', () => withGame(3109, a
   await join('Боря'); // новый гость → экран перерисовывается
   await host.waitForFunction(() => /Боря/.test(document.querySelector('.podium').textContent));
   assert.strictEqual(await host.locator('#party span[data-same]').count(), 1);
+  assert.strictEqual(songLoads, 1); // песня включилась и не началась заново
 }));
