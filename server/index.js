@@ -24,11 +24,19 @@ function cleanAvatar(avatar) {
   return out;
 }
 
-function start({ port = Number(process.env.PORT) || 3000, questionsPath } = {}) {
+// Текст QR-кода для подключения к Wi-Fi; спецсимволы экранируются по формату WIFI:
+function wifiCode({ ssid, password }) {
+  const esc = (s) => String(s).replace(/[\\;,:"]/g, '\\$&');
+  return `WIFI:T:WPA;S:${esc(ssid)};P:${esc(password)};;`;
+}
+
+function start({ port = Number(process.env.PORT) || 3000, questionsPath, wifiPath = path.join(ROOT, 'wifi.json') } = {}) {
   const file = questionsPath || process.env.QUESTIONS || path.join(ROOT, 'questions.json');
   const rounds = JSON.parse(fs.readFileSync(path.resolve(file), 'utf8'));
   const game = new Game(rounds);
   const joinUrl = lanUrl(port);
+  // { ssid, password } — необязательный локальный файл, не в git: репозиторий публичный
+  const wifi = fs.existsSync(wifiPath) ? JSON.parse(fs.readFileSync(wifiPath, 'utf8')) : null;
 
   const app = express();
   app.get('/', (req, res) => res.sendFile(path.join(ROOT, 'public', 'index.html')));
@@ -36,6 +44,11 @@ function start({ port = Number(process.env.PORT) || 3000, questionsPath } = {}) 
   app.get('/qr.svg', async (req, res) => {
     res.type('image/svg+xml').send(await QRCode.toString(joinUrl, { type: 'svg', margin: 1 }));
   });
+  if (wifi) {
+    app.get('/wifi.svg', async (req, res) => {
+      res.type('image/svg+xml').send(await QRCode.toString(wifiCode(wifi), { type: 'svg', margin: 1 }));
+    });
+  }
   app.use(express.static(path.join(ROOT, 'public')));
 
   const server = http.createServer(app);
@@ -48,7 +61,7 @@ function start({ port = Number(process.env.PORT) || 3000, questionsPath } = {}) 
     timeMs: game.timeMs(),
     remainingMs: v.deadline ? Math.max(v.deadline - Date.now(), 0) : null,
   });
-  const hostState = () => withTime({ ...game.view(), joinUrl });
+  const hostState = () => withTime({ ...game.view(), joinUrl, wifi });
 
   function broadcast() {
     io.to('host').emit('state', hostState());

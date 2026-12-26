@@ -181,6 +181,17 @@ npm test
 The test checks that every round has 10 questions, each with 4 options and a correct index from 0 to 3,
 and that the melody round has real options and one file per question.
 
+## Wi-Fi code in the lobby (optional)
+
+Guests must be on the home Wi-Fi. To show a second QR code that connects them, with the network
+name and password, create `wifi.json` in the quiz folder and restart the quiz:
+
+```json
+{ "ssid": "Network name", "password": "password" }
+```
+
+The file is not committed (`.gitignore`): the repository is public.
+
 ## Party-day checklist
 
 - [ ] The laptop is on the **home Wi-Fi** (not mobile data) and plugged in.
@@ -189,7 +200,7 @@ and that the melody round has real options and one file per question.
 - [ ] The speaker is connected and the volume is checked.
 - [ ] `song01.mp3` … `song10.mp3` and `final.mp3` are in `public/audio/`.
 - [ ] `npm start` is running, `/host` is open, full screen (F11).
-- [ ] Tell the guests: "Join the Wi-Fi <network name>, then scan the code."
+- [ ] Tell the guests: "Scan the first code to join the Wi-Fi, then the second one to join the quiz."
 - [ ] Guests with an iPhone: if the browser (Brave, Chrome…) asks for "local network" access,
       tap "Allow". Otherwise they get the error `ERR_LOCAL_NETWORK_PERMISSION_MISSING`.
       If they already declined: iPhone Settings → <browser> → Local Network. Safari doesn't ask.
@@ -221,6 +232,7 @@ public/
   style.css      styles for both screens
   audio/         mp3 files for the melody round and the final screen (not in git)
 questions.json   all questions
+wifi.json        Wi-Fi name and password for the lobby (optional, not in git)
 cut-songs.sh     cuts the melody round fragments from full songs
 tests/           tests
 ```

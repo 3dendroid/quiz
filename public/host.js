@@ -101,11 +101,18 @@
     switch (s.phase) {
       case 'lobby':
         stage.innerHTML = `
-          <div class="lobby">
+          <div class="lobby ${s.wifi ? 'with-wifi' : ''}">
+            ${s.wifi ? `<div class="qr-box">
+              <h2>1. Wi-Fi</h2>
+              <img src="/wifi.svg" alt="QR-код Wi-Fi">
+              <div class="url">${esc(s.wifi.ssid)}</div>
+              <div class="muted">Пароль: <b>${esc(s.wifi.password)}</b></div>
+            </div>` : ''}
             <div class="qr-box">
+              ${s.wifi ? '<h2>2. Квиз</h2>' : ''}
               <img src="/qr.svg" alt="QR-код">
               <div class="url">${esc(s.joinUrl)}</div>
-              <div class="muted">Подключитесь к домашнему Wi-Fi и отсканируйте код</div>
+              <div class="muted">${s.wifi ? 'Сначала подключитесь к Wi-Fi' : 'Подключитесь к домашнему Wi-Fi и отсканируйте код'}</div>
             </div>
             <div class="lobby-right">
               <h1>🎂 Квиз в честь именинницы!</h1>

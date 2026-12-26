@@ -72,6 +72,11 @@ body.host { height: 100vh; overflow: hidden; display: flex; flex-direction: colu
 .qr-box .url { font-weight: 800; font-size: 1.6vw; margin: .5vw 0; }
 .qr-box .muted { color: #666; font-size: 1.1vw; }
 .lobby-right { flex: 1; min-width: 0; }
+.lobby.with-wifi { gap: 2vw; }
+.with-wifi .qr-box { width: 25vw; }
+.with-wifi .qr-box h2 { margin: 0 0 .5vw; font-size: 2vw; }
+.with-wifi .qr-box .url { font-size: 1.4vw; overflow-wrap: anywhere; }
+.with-wifi .qr-box .muted { font-size: 1.4vw; }
 .cards { display: flex; flex-wrap: wrap; gap: 1.2vw; }
 .player-card { width: 8vw; text-align: center; animation: pop .4s ease-out; }
 .player-card .name, .podium-col .name { font-weight: 700; font-size: 1.2vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

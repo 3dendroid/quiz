@@ -191,3 +191,34 @@ test('final screen shows confetti that survives updates', () => withGame(3109, a
   assert.strictEqual(await host.locator('#party span[data-same]').count(), 1);
   assert.strictEqual(songLoads, 1); // песня включилась и не началась заново
 }));
+
+test('lobby shows the Wi-Fi code only when wifi.json exists', async () => {
+  const os = require('os');
+  const fs = require('fs');
+  const QRCode = require('qrcode');
+  const wifiPath = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'quiz-')), 'wifi.json');
+  const browser = await chromium.launch();
+  const lobby = async (port, check) => {
+    const app = await start({ port, questionsPath: path.join(__dirname, 'fixture.json'), wifiPath });
+    try {
+      const page = await browser.newPage();
+      await page.goto(`http://localhost:${port}/host`);
+      await page.waitForSelector('.qr-box');
+      await check(page, `http://localhost:${port}`);
+    } finally {
+      await app.close();
+    }
+  };
+  try {
+    await lobby(3113, async (page) => assert.strictEqual(await page.locator('.qr-box').count(), 1));
+    fs.writeFileSync(wifiPath, JSON.stringify({ ssid: 'Дом; 5G', password: 'a:b!' }));
+    await lobby(3114, async (page, url) => {
+      assert.strictEqual(await page.locator('.qr-box').count(), 2);
+      assert.match(await page.locator('.qr-box').first().textContent(), /Дом; 5G.*a:b!/s);
+      const svg = await (await fetch(url + '/wifi.svg')).text();
+      assert.strictEqual(svg, await QRCode.toString('WIFI:T:WPA;S:Дом\\; 5G;P:a\\:b!;;', { type: 'svg', margin: 1 }));
+    });
+  } finally {
+    await browser.close();
+  }
+});
